@@ -1,0 +1,102 @@
+@model Spring2026_Final_SkyPark.Models.ParkingListing
+@{
+    ViewData["Title"] = "Edit Listing";
+}
+
+<div class="container py-4" style="max-width:760px">
+    <h1 class="mb-4">Edit Parking Listing</h1>
+
+    <form asp-action="Edit" method="post">
+        <input type="hidden" asp-for="Id" />
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+        <div class="card shadow-sm border-0 mb-3">
+            <div class="card-header fw-semibold">Basic Info</div>
+            <div class="card-body row g-3">
+                <div class="col-12">
+                    <label asp-for="Title" class="form-label"></label>
+                    <input asp-for="Title" class="form-control" />
+                    <span asp-validation-for="Title" class="text-danger"></span>
+                </div>
+                <div class="col-12">
+                    <label asp-for="Description" class="form-label"></label>
+                    <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+                    <span asp-validation-for="Description" class="text-danger"></span>
+                </div>
+                <div class="col-12">
+                    <label asp-for="Address" class="form-label"></label>
+                    <input asp-for="Address" class="form-control" />
+                    <span asp-validation-for="Address" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="AirportId" class="form-label">Airport</label>
+                    <select asp-for="AirportId" asp-items="ViewBag.AirportId" class="form-select">
+                        <option value="">-- Select Airport --</option>
+                    </select>
+                    <span asp-validation-for="AirportId" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="AvailableFrom" class="form-label"></label>
+                    <input asp-for="AvailableFrom" class="form-control" type="date" />
+                    <span asp-validation-for="AvailableFrom" class="text-danger"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card shadow-sm border-0 mb-3">
+            <div class="card-header fw-semibold">Pricing &amp; Capacity</div>
+            <div class="card-body row g-3">
+                <div class="col-md-4">
+                    <label asp-for="PricePerDay" class="form-label"></label>
+                    <div class="input-group">
+                        <span class="input-group-text">$</span>
+                        <input asp-for="PricePerDay" class="form-control" type="number" step="0.01" min="0.01" />
+                    </div>
+                    <span asp-validation-for="PricePerDay" class="text-danger"></span>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="MaxVehicles" class="form-label"></label>
+                    <input asp-for="MaxVehicles" class="form-control" type="number" min="1" />
+                    <span asp-validation-for="MaxVehicles" class="text-danger"></span>
+                </div>
+                <div class="col-md-4 d-flex align-items-end pb-1">
+                    <div class="form-check form-switch">
+                        <input asp-for="IsCovered" class="form-check-input" type="checkbox" role="switch" />
+                        <label asp-for="IsCovered" class="form-check-label">Covered Parking</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card shadow-sm border-0 mb-4">
+            <div class="card-header fw-semibold">Location &amp; Status</div>
+            <div class="card-body row g-3">
+                <div class="col-md-4">
+                    <label asp-for="Latitude" class="form-label"></label>
+                    <input asp-for="Latitude" class="form-control" type="number" step="0.0001" />
+                    <span asp-validation-for="Latitude" class="text-danger"></span>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="Longitude" class="form-label"></label>
+                    <input asp-for="Longitude" class="form-control" type="number" step="0.0001" />
+                    <span asp-validation-for="Longitude" class="text-danger"></span>
+                </div>
+                <div class="col-md-4 d-flex align-items-end pb-1">
+                    <div class="form-check form-switch">
+                        <input asp-for="IsActive" class="form-check-input" type="checkbox" role="switch" />
+                        <label asp-for="IsActive" class="form-check-label">Active</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+}
