@@ -1,0 +1,41 @@
+@model Spring2026_Final_SkyPark.Models.ParkingListing
+@{
+    ViewData["Title"] = "Delete Listing";
+}
+
+<div class="container py-4" style="max-width:600px">
+    <h1 class="mb-4 text-danger">Delete Listing</h1>
+
+    <div class="alert alert-danger">
+        Are you sure you want to permanently delete this listing?
+    </div>
+
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-body">
+            <dl class="row mb-0">
+                <dt class="col-sm-4">Title</dt>
+                <dd class="col-sm-8">@Model.Title</dd>
+
+                <dt class="col-sm-4">Airport</dt>
+                <dd class="col-sm-8">@Model.Airport.IataCode – @Model.Airport.Name</dd>
+
+                <dt class="col-sm-4">Price/Day</dt>
+                <dd class="col-sm-8">$@Model.PricePerDay.ToString("0.00")</dd>
+
+                <dt class="col-sm-4">Covered</dt>
+                <dd class="col-sm-8">@(Model.IsCovered ? "Yes" : "No")</dd>
+
+                <dt class="col-sm-4">Max Vehicles</dt>
+                <dd class="col-sm-8">@Model.MaxVehicles</dd>
+            </dl>
+        </div>
+    </div>
+
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="Id" />
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-danger">Yes, Delete</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+        </div>
+    </form>
+</div>

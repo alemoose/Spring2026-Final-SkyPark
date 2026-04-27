@@ -1,0 +1,102 @@
+@model Spring2026_Final_SkyPark.Models.ParkingListing
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<div class="container py-4">
+    <nav aria-label="breadcrumb" class="mb-3">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-controller="ParkingListings" asp-action="Browse">Browse Parking</a></li>
+            <li class="breadcrumb-item active">@Model.Title</li>
+        </ol>
+    </nav>
+
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div>
+                            <span class="badge bg-primary fs-6 me-2">@Model.Airport.IataCode</span>
+                            @if (Model.IsCovered)
+                            {
+                                <span class="badge bg-success">Covered Parking</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">Uncovered Parking</span>
+                            }
+                        </div>
+                    </div>
+
+                    <h1 class="h2 mb-1">@Model.Title</h1>
+                    <p class="text-muted mb-3">@Model.Airport.Name &mdash; @Model.Airport.City, @Model.Airport.State</p>
+
+                    <hr />
+
+                    <p class="lead">@Model.Description</p>
+
+                    <div class="row mt-3">
+                        <div class="col-sm-6">
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item d-flex justify-content-between">
+                                    <span class="text-muted">Address</span>
+                                    <span>@Model.Address</span>
+                                </li>
+                                <li class="list-group-item d-flex justify-content-between">
+                                    <span class="text-muted">Max Vehicles</span>
+                                    <span>@Model.MaxVehicles</span>
+                                </li>
+                                <li class="list-group-item d-flex justify-content-between">
+                                    <span class="text-muted">Covered</span>
+                                    <span>@(Model.IsCovered ? "Yes" : "No")</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="col-sm-6">
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item d-flex justify-content-between">
+                                    <span class="text-muted">Available From</span>
+                                    <span>@Model.AvailableFrom.ToString("MMMM d, yyyy")</span>
+                                </li>
+                                <li class="list-group-item d-flex justify-content-between">
+                                    <span class="text-muted">Coordinates</span>
+                                    <span>@Model.Latitude.ToString("F4"), @Model.Longitude.ToString("F4")</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card shadow border-0 sticky-top" style="top: 1rem;">
+                <div class="card-body text-center">
+                    <p class="text-muted mb-1">Price per day</p>
+                    <p class="display-4 fw-bold text-primary mb-1">$@Model.PricePerDay.ToString("0.00")</p>
+                    <p class="text-muted small mb-4">Taxes &amp; fees may apply</p>
+
+                    @if (User.Identity != null && User.Identity.IsAuthenticated)
+                    {
+                        <a asp-controller="Reservations" asp-action="Create" asp-route-listingId="@Model.Id"
+                           class="btn btn-primary btn-lg w-100">Book Now</a>
+                    }
+                    else
+                    {
+                        <a asp-area="Identity" asp-page="/Account/Login"
+                           asp-route-returnUrl="@Context.Request.Path"
+                           class="btn btn-primary btn-lg w-100">Sign In to Book</a>
+                        <p class="text-muted small mt-2">
+                            <a asp-area="Identity" asp-page="/Account/Register">Create a free account</a>
+                        </p>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-3">
+        <a asp-action="Browse" class="text-decoration-none">&larr; Back to Browse</a>
+    </div>
+</div>

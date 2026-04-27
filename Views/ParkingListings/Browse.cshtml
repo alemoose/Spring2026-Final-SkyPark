@@ -1,0 +1,113 @@
+@model Spring2026_Final_SkyPark.Models.ParkingListingSearchViewModel
+@{
+    ViewData["Title"] = "Browse Parking";
+}
+
+<div class="container py-4">
+    <h1 class="mb-1">Browse Airport Parking</h1>
+    <p class="text-muted mb-4">Find and compare parking options near your departure airport.</p>
+
+    <form method="get" asp-action="Browse" class="card shadow-sm mb-4">
+        <div class="card-body">
+            <div class="row g-3 align-items-end">
+                <div class="col-md-3">
+                    <label asp-for="SearchTerm" class="form-label fw-semibold"></label>
+                    <input asp-for="SearchTerm" class="form-control" placeholder="Keyword…" />
+                </div>
+                <div class="col-md-2">
+                    <label asp-for="AirportId" class="form-label fw-semibold">Airport</label>
+                    <select asp-for="AirportId" class="form-select">
+                        <option value="">All Airports</option>
+                        @foreach (var a in Model.Airports)
+                        {
+                            <option value="@a.Id" selected="@(Model.AirportId == a.Id ? "selected" : null)">
+                                @a.IataCode – @a.City
+                            </option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <label asp-for="MinPrice" class="form-label fw-semibold"></label>
+                    <div class="input-group">
+                        <span class="input-group-text">$</span>
+                        <input asp-for="MinPrice" class="form-control" placeholder="0" type="number" step="0.01" min="0" />
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <label asp-for="MaxPrice" class="form-label fw-semibold"></label>
+                    <div class="input-group">
+                        <span class="input-group-text">$</span>
+                        <input asp-for="MaxPrice" class="form-control" placeholder="Any" type="number" step="0.01" min="0" />
+                    </div>
+                </div>
+                <div class="col-md-2 d-flex align-items-end">
+                    <div class="form-check form-switch ms-1">
+                        <input type="checkbox" name="isCovered" value="true" class="form-check-input" role="switch" id="coveredSwitch"
+                               @(Model.IsCovered == true ? "checked" : "") />
+                        <label class="form-check-label fw-semibold" for="coveredSwitch">Covered Only</label>
+                    </div>
+                </div>
+                <div class="col-md-1 d-grid">
+                    <button type="submit" class="btn btn-primary">Search</button>
+                </div>
+            </div>
+        </div>
+    </form>
+
+    @if (Model.AirportId.HasValue || Model.MinPrice.HasValue || Model.MaxPrice.HasValue ||
+         Model.IsCovered == true || !string.IsNullOrWhiteSpace(Model.SearchTerm))
+    {
+        <div class="mb-3">
+            <a asp-action="Browse" class="btn btn-sm btn-outline-secondary">Clear filters</a>
+        </div>
+    }
+
+    <p class="text-muted mb-3">
+        @Model.Results.Count listing@(Model.Results.Count == 1 ? "" : "s") found
+    </p>
+
+    @if (Model.Results.Count == 0)
+    {
+        <div class="alert alert-info">No listings match your search. Try widening your filters.</div>
+    }
+    else
+    {
+        <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
+            @foreach (var listing in Model.Results)
+            {
+                <div class="col">
+                    <div class="card h-100 shadow-sm border-0">
+                        <div class="card-body d-flex flex-column">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <span class="badge bg-primary fs-6">@listing.Airport.IataCode</span>
+                                @if (listing.IsCovered)
+                                {
+                                    <span class="badge bg-success">Covered</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">Uncovered</span>
+                                }
+                            </div>
+                            <h5 class="card-title">@listing.Title</h5>
+                            <p class="card-text text-muted small flex-grow-1">
+                                @(listing.Description.Length > 100
+                                    ? listing.Description[..100] + "…"
+                                    : listing.Description)
+                            </p>
+                            <ul class="list-unstyled small mb-3">
+                                <li><i class="bi bi-geo-alt"></i> @listing.Airport.City, @listing.Airport.State</li>
+                                <li><i class="bi bi-car-front"></i> Up to @listing.MaxVehicles vehicles</li>
+                                <li><i class="bi bi-calendar-check"></i> Available from @listing.AvailableFrom.ToString("MMM d, yyyy")</li>
+                            </ul>
+                            <div class="d-flex justify-content-between align-items-center mt-auto">
+                                <span class="fs-5 fw-bold text-primary">$@listing.PricePerDay.ToString("0.00") <span class="text-muted fs-6 fw-normal">/ day</span></span>
+                                <a asp-action="Details" asp-route-id="@listing.Id" class="btn btn-outline-primary btn-sm">View Details</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
