@@ -150,6 +150,7 @@ namespace Spring2026_Final_SkyPark.Controllers
         {
             var reservation = await _db.Reservations
                 .Include(r => r.Listing)
+                    .ThenInclude(l => l!.Airport)
                 .FirstOrDefaultAsync(r => r.id == id);
 
             if (reservation == null) return NotFound();
