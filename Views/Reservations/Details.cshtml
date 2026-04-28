@@ -1,0 +1,75 @@
+﻿@model Spring2026_Final_SkyPark.Models.Reservation
+@{
+    ViewData["Title"] = Model.Listing.Title; //add title var to reservation model
+}
+
+<div class="container py-4">
+    <nav aria-label="breadcrumb" class="mb-3">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-controller="ParkingListings" asp-action="Browse">View Reservation</a></li>
+            <li class="breadcrumb-item active">@Model.Listing.Title</li>
+        </ol>
+    </nav>
+
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+
+                    <h1 class="h2 mb-1">@Model.Listing.Title</h1>
+                    <p class="text-muted mb-3">@Model.Status</p>
+
+                    <hr />
+
+                    <div class="row mt-3">
+                        <div class="col-sm-6">
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item d-flex justify-content-between">
+                                    <span class="text-muted">Vehicle: </span>
+                                    <span>@Model.VehicleInfo</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="col-sm-6">
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item d-flex justify-content-between">
+                                    <span class="text-muted">Booking From</span>
+                                    <span>@Model.StartDate.ToString("MMMM d, yyyy")</span>
+                                    <span class="text-muted">To</span>
+                                    <span>@Model.EndDate.ToString("MMMM d, yyyy")</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card shadow border-0 sticky-top" style="top: 1rem;">
+                <div class="card-body text-center">
+                    <p class="text-muted mb-1">Total Price</p>
+                    <p class="display-4 fw-bold text-primary mb-1">$@Model.TotalPrice.ToString("0.00")</p>
+                    <p class="text-muted small mb-4">Taxes &amp; fees may apply</p>
+
+                    @if (User.Identity != null && User.Identity.IsAuthenticated)
+                    {
+                        <a asp-controller="Reservations" asp-action="Create" asp-route-listingId="@Model.id"
+                           class="btn btn-primary btn-lg w-100">Modify</a>
+                    }
+                    else
+                    {
+                        <a asp-action="Edit" asp-route-id="@Model.id"
+                           asp-route-returnUrl="@Context.Request.Path"
+                           class="btn btn-primary btn-lg w-80">Modify Booking</a>
+
+                        <a asp-action="Delete" asp-route-id="@Model.id"
+                           asp-route-returnUrl="@Context.Request.Path"
+                           class="btn btn-primary btn-lg w-80">Delete Booking</a>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

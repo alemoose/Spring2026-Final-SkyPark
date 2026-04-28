@@ -8,5 +8,6 @@ namespace Spring2026_Final_SkyPark.Data
     {
         public DbSet<Airport> Airports { get; set; }
         public DbSet<ParkingListing> ParkingListings { get; set; }
+        public DbSet<Reservation> Reservations { get; set; }
     }
 }
