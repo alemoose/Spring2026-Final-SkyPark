@@ -7,7 +7,6 @@
     <nav aria-label="breadcrumb" class="mb-3">
         <ol class="breadcrumb">
             <li class="breadcrumb-item"><a asp-action="Index">My Reservations</a></li>
-            <li class="breadcrumb-item"><a asp-action="Details" asp-route-id="@Model.id">Details</a></li>
             <li class="breadcrumb-item active">Cancel</li>
         </ol>
     </nav>
@@ -43,7 +42,7 @@
         <input type="hidden" asp-for="id" />
         <div class="d-flex gap-2">
             <button type="submit" class="btn btn-danger">Yes, Cancel Reservation</button>
-            <a asp-action="Details" asp-route-id="@Model.id" class="btn btn-outline-secondary">Keep It</a>
+            <a asp-action="Index" class="btn btn-outline-secondary">Keep It</a>
         </div>
     </form>
 </div>
