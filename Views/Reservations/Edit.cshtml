@@ -1,24 +1,27 @@
-﻿@model Spring2026_Final_SkyPark.Models.Reservation
+@model Spring2026_Final_SkyPark.Models.Reservation
 @{
     ViewData["Title"] = "Edit Reservation";
 }
 
 <div class="container py-4" style="max-width:760px">
-    <h1 class="mb-4">Edit Parking Listing</h1>
+    <nav aria-label="breadcrumb" class="mb-3">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-action="Index">My Reservations</a></li>
+            <li class="breadcrumb-item"><a asp-action="Details" asp-route-id="@Model.id">Details</a></li>
+            <li class="breadcrumb-item active">Edit</li>
+        </ol>
+    </nav>
+
+    <h1 class="mb-4">Modify Reservation</h1>
 
     <form asp-action="Edit" asp-route-id="@Model.id" method="post">
-        @Html.AntiForgeryToken()
-        <input type="hidden" asp-for="id" />
         <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+        <input type="hidden" asp-for="id" />
+        <input type="hidden" asp-for="ListingId" />
 
-        <div class="card shadow-sm border-0 mb-3">
-            <div class="card-header fw-semibold">Basic Info</div>
+        <div class="card shadow-sm border-0 mb-4">
+            <div class="card-header fw-semibold">Booking Details</div>
             <div class="card-body row g-3">
-                <div class="col-12">
-                    <label asp-for="VehicleInfo" class="form-label"></label>
-                    <textarea asp-for="VehicleInfo" class="form-control" rows="3"></textarea>
-                    <span asp-validation-for="VehicleInfo" class="text-danger"></span>
-                </div>
                 <div class="col-md-6">
                     <label asp-for="StartDate" class="form-label"></label>
                     <input asp-for="StartDate" class="form-control" type="date" />
@@ -29,19 +32,23 @@
                     <input asp-for="EndDate" class="form-control" type="date" />
                     <span asp-validation-for="EndDate" class="text-danger"></span>
                 </div>
+                <div class="col-12">
+                    <label asp-for="VehicleInfo" class="form-label"></label>
+                    <input asp-for="VehicleInfo" class="form-control" />
+                    <span asp-validation-for="VehicleInfo" class="text-danger"></span>
+                </div>
             </div>
         </div>
 
+        <p class="text-muted small">Total price will be recalculated based on updated dates.</p>
+
         <div class="d-flex gap-2">
             <button type="submit" class="btn btn-primary">Save Changes</button>
-            <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+            <a asp-action="Details" asp-route-id="@Model.id" class="btn btn-outline-secondary">Cancel</a>
         </div>
     </form>
 </div>
 
 @section Scripts {
-    @{
-        await Html.RenderPartialAsync("_ValidationScriptsPartial");
-    }
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
 }
-
