@@ -38,12 +38,20 @@
             <div class="card-body row g-3">
                 <div class="col-md-6">
                     <label asp-for="StartDate" class="form-label"></label>
-                    <input asp-for="StartDate" class="form-control" type="date" min="@DateTime.Today.ToString("yyyy-MM-dd")" />
+                    <input asp-for="StartDate"
+                           class="form-control"
+                           type="date"
+                           min="@DateTime.Today.ToString("yyyy-MM-dd")"
+                           value="@(Model.StartDate == DateTime.MinValue ? string.Empty : Model.StartDate.ToString("yyyy-MM-dd"))" />
                     <span asp-validation-for="StartDate" class="text-danger"></span>
                 </div>
                 <div class="col-md-6">
                     <label asp-for="EndDate" class="form-label"></label>
-                    <input asp-for="EndDate" class="form-control" type="date" min="@DateTime.Today.AddDays(1).ToString("yyyy-MM-dd")" />
+                    <input asp-for="EndDate"
+                           class="form-control"
+                           type="date"
+                           min="@DateTime.Today.AddDays(1).ToString("yyyy-MM-dd")"
+                           value="@(Model.EndDate == DateTime.MinValue ? string.Empty : Model.EndDate.ToString("yyyy-MM-dd"))" />
                     <span asp-validation-for="EndDate" class="text-danger"></span>
                 </div>
                 <div class="col-12">
