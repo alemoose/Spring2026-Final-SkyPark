@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Spring2026_Final_SkyPark.Data;
 using Spring2026_Final_SkyPark.Models;
 
 namespace Spring2026_Final_SkyPark.Controllers
@@ -11,11 +12,16 @@ namespace Spring2026_Final_SkyPark.Controllers
     {
         private readonly UserManager<IdentityUser> _userManager;
         private readonly RoleManager<IdentityRole> _roleManager;
+        private readonly ApplicationDbContext _db;
 
-        public AdminController(UserManager<IdentityUser> userManager, RoleManager<IdentityRole> roleManager)
+        public AdminController(
+            UserManager<IdentityUser> userManager,
+            RoleManager<IdentityRole> roleManager,
+            ApplicationDbContext db)
         {
             _userManager = userManager;
             _roleManager = roleManager;
+            _db = db;
         }
         public async Task<IActionResult> Users()
         {
@@ -56,6 +62,34 @@ namespace Spring2026_Final_SkyPark.Controllers
             };
 
             return View(vm);
+        }
+
+        public async Task<IActionResult> Reports()
+        {
+            var revenueByAirport = await _db.Reservations
+                .Include(r => r.Listing)
+                .ThenInclude(l => l!.Airport)
+                .Where(r => r.Listing != null && r.Listing.Airport != null)
+                .GroupBy(r => r.Listing!.Airport.Name)
+                .Select(g => new
+                {
+                    Airport = g.Key,
+                    Revenue = g.Sum(x => x.TotalPrice)
+                })
+                .ToListAsync();
+
+            var topListings = await _db.Reservations
+                .GroupBy(r => r.ListingId)
+                .Select(g => new
+                {
+                    ListingId = g.Key,
+                    Count = g.Count()
+                })
+                .OrderByDescending(x => x.Count)
+                .Take(5)
+                .ToListAsync();
+
+            return View((revenueByAirport, topListings));
         }
 
         [HttpPost]

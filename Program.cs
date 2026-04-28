@@ -31,7 +31,7 @@ using (var scope = app.Services.CreateScope())
         db.Reservations.AddRange(
             new Reservation
             {
-                UserId = 1,
+                UserId = "seed-user-1",
                 ListingId = 1,
                 StartDate = DateTime.Now.AddDays(-5),
                 EndDate = DateTime.Now.AddDays(-3),
@@ -40,7 +40,7 @@ using (var scope = app.Services.CreateScope())
             },
             new Reservation
             {
-                UserId = 1,
+                UserId = "seed-user-1",
                 ListingId = 2,
                 StartDate = DateTime.Now.AddDays(-2),
                 EndDate = DateTime.Now.AddDays(-1),
@@ -49,7 +49,7 @@ using (var scope = app.Services.CreateScope())
             },
             new Reservation
             {
-                UserId = 1,
+                UserId = "seed-user-1",
                 ListingId = 3,
                 StartDate = DateTime.Now,
                 EndDate = DateTime.Now.AddDays(2),

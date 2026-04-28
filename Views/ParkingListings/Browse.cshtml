@@ -7,6 +7,16 @@
     <h1 class="mb-1">Browse Airport Parking</h1>
     <p class="text-muted mb-4">Find and compare parking options near your departure airport.</p>
 
+    @if (TempData["Error"] is string errorMessage && !string.IsNullOrWhiteSpace(errorMessage))
+    {
+        <div class="alert alert-danger">@errorMessage</div>
+    }
+
+    @if (TempData["Success"] is string successMessage && !string.IsNullOrWhiteSpace(successMessage))
+    {
+        <div class="alert alert-success">@successMessage</div>
+    }
+
     <input id="airportInput" class="form-control" placeholder="Search airport (e.g. BHM)" />
     <ul id="airportResults" class="list-group mt-2"></ul>
     
