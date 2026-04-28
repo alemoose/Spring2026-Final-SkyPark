@@ -334,17 +334,21 @@ namespace Spring2026_Final_SkyPark.Data.Migrations
                     b.Property<bool>("Status")
                         .HasColumnType("bit");
 
-                    b.Property<double>("TotalPrice")
-                        .HasColumnType("float");
+                    b.Property<decimal>("TotalPrice")
+                        .HasColumnType("decimal(8,2)");
 
-                    b.Property<int>("UserId")
-                        .HasColumnType("int");
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
 
                     b.Property<string>("VehicleInfo")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
 
                     b.HasKey("id");
+
+                    b.HasIndex("ListingId");
 
                     b.ToTable("Reservations");
                 });
@@ -413,6 +417,17 @@ namespace Spring2026_Final_SkyPark.Data.Migrations
             modelBuilder.Entity("Spring2026_Final_SkyPark.Models.Airport", b =>
                 {
                     b.Navigation("ParkingListings");
+                });
+
+            modelBuilder.Entity("Spring2026_Final_SkyPark.Models.Reservation", b =>
+                {
+                    b.HasOne("Spring2026_Final_SkyPark.Models.ParkingListing", "Listing")
+                        .WithMany()
+                        .HasForeignKey("ListingId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Listing");
                 });
 #pragma warning restore 612, 618
         }

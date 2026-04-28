@@ -1,5 +1,3 @@
-﻿using Humanizer;
-using Microsoft.Identity.Client;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
@@ -8,32 +6,35 @@ namespace Spring2026_Final_SkyPark.Models
     public class Reservation
     {
         public int id { get; set; }
-        public int UserId { get; set; }
+
+        [Required]
+        public string UserId { get; set; } = "";
+
+        [Required]
         public int ListingId { get; set; }
-        public ParkingListing? Listing { get; set; } = null!;
+
+        public ParkingListing? Listing { get; set; }
 
         [Required]
         [Display(Name = "Start Date")]
         [DataType(DataType.Date)]
         public DateTime StartDate { get; set; }
-    
+
         [Required]
         [Display(Name = "End Date")]
         [DataType(DataType.Date)]
         public DateTime EndDate { get; set; }
 
         [Required]
-        public double TotalPrice { get; set; }
+        [Column(TypeName = "decimal(8,2)")]
+        public decimal TotalPrice { get; set; }
 
         [Required]
-        public bool Status { get; set; }
+        public bool Status { get; set; } = true;
 
         [Required]
-        [Display(Name = "Vehicle Information")]
+        [StringLength(500)]
+        [Display(Name = "Vehicle Info")]
         public string VehicleInfo { get; set; } = "";
-
-        
-
-
     }
 }
