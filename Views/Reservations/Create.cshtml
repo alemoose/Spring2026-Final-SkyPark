@@ -1,0 +1,76 @@
+@model Spring2026_Final_SkyPark.Models.Reservation
+@{
+    ViewData["Title"] = "Book Parking";
+    var listing = (Spring2026_Final_SkyPark.Models.ParkingListing)ViewBag.Listing;
+}
+
+<div class="container py-4" style="max-width:760px">
+    <nav aria-label="breadcrumb" class="mb-3">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-controller="ParkingListings" asp-action="Browse">Browse Parking</a></li>
+            <li class="breadcrumb-item"><a asp-controller="ParkingListings" asp-action="Details" asp-route-id="@listing!.Id">@listing.Title</a></li>
+            <li class="breadcrumb-item active">Book</li>
+        </ol>
+    </nav>
+
+    <h1 class="mb-4">Book Parking</h1>
+
+    <div class="card shadow-sm border-0 mb-3">
+        <div class="card-body d-flex justify-content-between align-items-center">
+            <div>
+                <span class="badge bg-primary me-2">@listing.Airport.IataCode</span>
+                <strong>@listing.Title</strong>
+                <p class="text-muted small mb-0">@listing.Airport.City, @listing.Airport.State &middot; @(listing.IsCovered ? "Covered" : "Uncovered")</p>
+            </div>
+            <div class="text-end">
+                <span class="fs-5 fw-bold text-primary">$@listing.PricePerDay.ToString("0.00")</span>
+                <span class="text-muted small d-block">per day</span>
+            </div>
+        </div>
+    </div>
+
+    <form asp-action="Create" method="post">
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+        <input type="hidden" asp-for="ListingId" />
+
+        <div class="card shadow-sm border-0 mb-4">
+            <div class="card-header fw-semibold">Booking Details</div>
+            <div class="card-body row g-3">
+                <div class="col-md-6">
+                    <label asp-for="StartDate" class="form-label"></label>
+                    <input asp-for="StartDate"
+                           class="form-control"
+                           type="date"
+                           min="@DateTime.Today.ToString("yyyy-MM-dd")"
+                           value="@(Model.StartDate == DateTime.MinValue ? string.Empty : Model.StartDate.ToString("yyyy-MM-dd"))" />
+                    <span asp-validation-for="StartDate" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="EndDate" class="form-label"></label>
+                    <input asp-for="EndDate"
+                           class="form-control"
+                           type="date"
+                           min="@DateTime.Today.AddDays(1).ToString("yyyy-MM-dd")"
+                           value="@(Model.EndDate == DateTime.MinValue ? string.Empty : Model.EndDate.ToString("yyyy-MM-dd"))" />
+                    <span asp-validation-for="EndDate" class="text-danger"></span>
+                </div>
+                <div class="col-12">
+                    <label asp-for="VehicleInfo" class="form-label"></label>
+                    <input asp-for="VehicleInfo" class="form-control" placeholder="e.g. 2022 Toyota Camry – ABC-1234" />
+                    <span asp-validation-for="VehicleInfo" class="text-danger"></span>
+                </div>
+            </div>
+        </div>
+
+        <p class="text-muted small">Total price is calculated automatically from your selected dates at $@listing.PricePerDay.ToString("0.00")/day.</p>
+
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary">Confirm Booking</button>
+            <a asp-controller="ParkingListings" asp-action="Details" asp-route-id="@listing.Id" class="btn btn-outline-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+}

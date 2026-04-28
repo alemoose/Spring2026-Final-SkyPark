@@ -1,6 +1,5 @@
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Identity.Client;
 using Spring2026_Final_SkyPark.Models;
 
 namespace Spring2026_Final_SkyPark.Data

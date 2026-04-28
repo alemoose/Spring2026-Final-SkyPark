@@ -1,13 +1,13 @@
-﻿@model Spring2026_Final_SkyPark.Models.Reservation
+@model Spring2026_Final_SkyPark.Models.Reservation
 @{
-    ViewData["Title"] = Model.Listing.Title; //add title var to reservation model
+    ViewData["Title"] = "Reservation Details";
 }
 
 <div class="container py-4">
     <nav aria-label="breadcrumb" class="mb-3">
         <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a asp-controller="ParkingListings" asp-action="Browse">View Reservation</a></li>
-            <li class="breadcrumb-item active">@Model.Listing.Title</li>
+            <li class="breadcrumb-item"><a asp-controller="Reservations" asp-action="Index">My Reservations</a></li>
+            <li class="breadcrumb-item active">@Model.Listing!.Title</li>
         </ol>
     </nav>
 
@@ -15,9 +15,20 @@
         <div class="col-lg-8">
             <div class="card shadow-sm border-0">
                 <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <span class="badge bg-primary fs-6">@Model.Listing.Airport.IataCode</span>
+                        @if (Model.Status)
+                        {
+                            <span class="badge bg-success">Active</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">Cancelled</span>
+                        }
+                    </div>
 
                     <h1 class="h2 mb-1">@Model.Listing.Title</h1>
-                    <p class="text-muted mb-3">@Model.Status</p>
+                    <p class="text-muted mb-3">@Model.Listing.Airport.Name &mdash; @Model.Listing.Airport.City, @Model.Listing.Airport.State</p>
 
                     <hr />
 
@@ -25,18 +36,24 @@
                         <div class="col-sm-6">
                             <ul class="list-group list-group-flush">
                                 <li class="list-group-item d-flex justify-content-between">
-                                    <span class="text-muted">Vehicle: </span>
+                                    <span class="text-muted">Vehicle</span>
                                     <span>@Model.VehicleInfo</span>
+                                </li>
+                                <li class="list-group-item d-flex justify-content-between">
+                                    <span class="text-muted">Start Date</span>
+                                    <span>@Model.StartDate.ToString("MMMM d, yyyy")</span>
                                 </li>
                             </ul>
                         </div>
                         <div class="col-sm-6">
                             <ul class="list-group list-group-flush">
                                 <li class="list-group-item d-flex justify-content-between">
-                                    <span class="text-muted">Booking From</span>
-                                    <span>@Model.StartDate.ToString("MMMM d, yyyy")</span>
-                                    <span class="text-muted">To</span>
+                                    <span class="text-muted">End Date</span>
                                     <span>@Model.EndDate.ToString("MMMM d, yyyy")</span>
+                                </li>
+                                <li class="list-group-item d-flex justify-content-between">
+                                    <span class="text-muted">Duration</span>
+                                    <span>@((Model.EndDate - Model.StartDate).Days) day(s)</span>
                                 </li>
                             </ul>
                         </div>
@@ -49,27 +66,16 @@
             <div class="card shadow border-0 sticky-top" style="top: 1rem;">
                 <div class="card-body text-center">
                     <p class="text-muted mb-1">Total Price</p>
-                    <p class="display-4 fw-bold text-primary mb-1">$@Model.TotalPrice.ToString("0.00")</p>
-                    <p class="text-muted small mb-4">Taxes &amp; fees may apply</p>
+                    <p class="display-4 fw-bold text-primary mb-4">$@Model.TotalPrice.ToString("0.00")</p>
 
-                    @if (User.Identity != null && User.Identity.IsAuthenticated)
-                    {
-                        <a asp-controller="Reservations" asp-action="Create" asp-route-listingId="@Model.id"
-                           class="btn btn-primary btn-lg w-100">Modify</a>
-                    }
-                    else
-                    {
-                        <a asp-action="Edit" asp-route-id="@Model.id"
-                           asp-route-returnUrl="@Context.Request.Path"
-                           class="btn btn-primary btn-lg w-80">Modify Booking</a>
-
-                        <a asp-action="Delete" asp-route-id="@Model.id"
-                           asp-route-returnUrl="@Context.Request.Path"
-                           class="btn btn-primary btn-lg w-80">Delete Booking</a>
-                    }
+                    <a asp-action="Edit" asp-route-id="@Model.id" class="btn btn-outline-primary w-100 mb-2">Modify Booking</a>
+                    <a asp-action="Delete" asp-route-id="@Model.id" class="btn btn-outline-danger w-100">Cancel Reservation</a>
                 </div>
             </div>
         </div>
     </div>
-</div>
 
+    <div class="mt-3">
+        <a asp-action="Index" class="text-decoration-none">&larr; Back to My Reservations</a>
+    </div>
+</div>

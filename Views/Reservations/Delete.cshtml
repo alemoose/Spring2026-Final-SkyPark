@@ -1,26 +1,39 @@
-﻿@model Spring2026_Final_SkyPark.Models.Reservation
+@model Spring2026_Final_SkyPark.Models.Reservation
 @{
-    ViewData["Title"] = "Delete Reservation"; 
+    ViewData["Title"] = "Cancel Reservation";
 }
 
 <div class="container py-4" style="max-width:600px">
-    <h1 class="mb-4 text-danger">Delete Reservation</h1>
+    <nav aria-label="breadcrumb" class="mb-3">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-action="Index">My Reservations</a></li>
+            <li class="breadcrumb-item active">Cancel</li>
+        </ol>
+    </nav>
 
-    <div class="alert alert-danger">
-        Are you sure you want to permanently delete this reservation?
+    <h1 class="mb-4 text-danger">Cancel Reservation</h1>
+
+    <div class="alert alert-warning">
+        Are you sure you want to cancel this reservation? This cannot be undone.
     </div>
 
     <div class="card shadow-sm border-0 mb-4">
         <div class="card-body">
             <dl class="row mb-0">
-                <dt class="col-sm-4">Title</dt>
-                <dd class="col-sm-8">@Model.Listing.Title</dd>
+                <dt class="col-sm-4">Listing</dt>
+                <dd class="col-sm-8">@Model.Listing!.Title</dd>
 
-                <dt class="col-sm-4">Total Price</dt>
-                <dd class="col-sm-8">$@Model.TotalPrice.ToString("0.00")</dd>
+                <dt class="col-sm-4">Airport</dt>
+                <dd class="col-sm-8">@Model.Listing.Airport.IataCode &mdash; @Model.Listing.Airport.City</dd>
+
+                <dt class="col-sm-4">Dates</dt>
+                <dd class="col-sm-8">@Model.StartDate.ToString("MMM d") &ndash; @Model.EndDate.ToString("MMM d, yyyy")</dd>
 
                 <dt class="col-sm-4">Vehicle</dt>
                 <dd class="col-sm-8">@Model.VehicleInfo</dd>
+
+                <dt class="col-sm-4">Total Paid</dt>
+                <dd class="col-sm-8">$@Model.TotalPrice.ToString("0.00")</dd>
             </dl>
         </div>
     </div>
@@ -28,8 +41,8 @@
     <form asp-action="Delete" method="post">
         <input type="hidden" asp-for="id" />
         <div class="d-flex gap-2">
-            <button type="submit" class="btn btn-danger">Yes, Delete</button>
-            <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+            <button type="submit" class="btn btn-danger">Yes, Cancel Reservation</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Keep It</a>
         </div>
     </form>
 </div>
