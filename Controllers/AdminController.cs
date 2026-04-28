@@ -70,7 +70,7 @@ namespace Spring2026_Final_SkyPark.Controllers
                 .Include(r => r.Listing)
                 .ThenInclude(l => l!.Airport)
                 .Where(r => r.Listing != null && r.Listing.Airport != null)
-                .GroupBy(r => r.Listing!.Airport.Name)
+                .GroupBy(r => r.Listing!.Airport!.Name)
                 .Select(g => new
                 {
                     Airport = g.Key,

@@ -42,7 +42,7 @@ namespace Spring2026_Final_SkyPark.Models
         [Display(Name = "Airport")]
         public int AirportId { get; set; }
 
-        public Airport Airport { get; set; } = null!;
+        public Airport? Airport { get; set; }
 
         [Required]
         [Display(Name = "Available From")]

@@ -36,7 +36,7 @@
                     @foreach (var listing in Model)
                     {
                         <tr>
-                            <td><span class="badge bg-primary">@listing.Airport.IataCode</span></td>
+                            <td><span class="badge bg-primary">@listing.Airport!.IataCode</span></td>
                             <td>@listing.Title</td>
                             <td>$@listing.PricePerDay.ToString("0.00")</td>
                             <td>@listing.MaxVehicles</td>

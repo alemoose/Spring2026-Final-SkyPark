@@ -24,7 +24,7 @@
                 <dd class="col-sm-8">@Model.Listing!.Title</dd>
 
                 <dt class="col-sm-4">Airport</dt>
-                <dd class="col-sm-8">@Model.Listing.Airport.IataCode &mdash; @Model.Listing.Airport.City</dd>
+                <dd class="col-sm-8">@Model.Listing!.Airport!.IataCode &mdash; @Model.Listing!.Airport!.City</dd>
 
                 <dt class="col-sm-4">Dates</dt>
                 <dd class="col-sm-8">@Model.StartDate.ToString("MMM d") &ndash; @Model.EndDate.ToString("MMM d, yyyy")</dd>

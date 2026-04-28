@@ -17,7 +17,7 @@
                 <div class="card-body">
                     <div class="d-flex justify-content-between align-items-start mb-3">
                         <div>
-                            <span class="badge bg-primary fs-6 me-2">@Model.Airport.IataCode</span>
+                            <span class="badge bg-primary fs-6 me-2">@Model.Airport!.IataCode</span>
                             @if (Model.IsCovered)
                             {
                                 <span class="badge bg-success">Covered Parking</span>
@@ -30,7 +30,7 @@
                     </div>
 
                     <h1 class="h2 mb-1">@Model.Title</h1>
-                    <p class="text-muted mb-3">@Model.Airport.Name &mdash; @Model.Airport.City, @Model.Airport.State</p>
+                    <p class="text-muted mb-3">@Model.Airport!.Name &mdash; @Model.Airport!.City, @Model.Airport!.State</p>
 
                     <hr />
 

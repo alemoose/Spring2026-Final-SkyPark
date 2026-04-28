@@ -16,7 +16,7 @@
             <div class="card shadow-sm border-0">
                 <div class="card-body">
                     <div class="d-flex justify-content-between align-items-start mb-3">
-                        <span class="badge bg-primary fs-6">@Model.Listing.Airport.IataCode</span>
+                        <span class="badge bg-primary fs-6">@Model.Listing!.Airport!.IataCode</span>
                         @if (Model.Status)
                         {
                             <span class="badge bg-success">Active</span>
@@ -28,7 +28,7 @@
                     </div>
 
                     <h1 class="h2 mb-1">@Model.Listing.Title</h1>
-                    <p class="text-muted mb-3">@Model.Listing.Airport.Name &mdash; @Model.Listing.Airport.City, @Model.Listing.Airport.State</p>
+                    <p class="text-muted mb-3">@Model.Listing!.Airport!.Name &mdash; @Model.Listing!.Airport!.City, @Model.Listing!.Airport!.State</p>
 
                     <hr />
 

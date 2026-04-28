@@ -21,7 +21,7 @@ namespace Spring2026_Final_SkyPark.Controllers
         {
             var listings = await _db.ParkingListings
                 .Include(p => p.Airport)
-                .OrderBy(p => p.Airport.IataCode)
+                .OrderBy(p => p.Airport!.IataCode)
                 .ThenBy(p => p.Title)
                 .ToListAsync();
 

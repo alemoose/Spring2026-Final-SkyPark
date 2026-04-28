@@ -112,7 +112,7 @@ Rules:
             var airportCode = parsedFilters.Airport.Trim().ToUpperInvariant();
             if (SupportedAirports.Contains(airportCode))
             {
-                listingsQuery = listingsQuery.Where(p => p.Airport.IataCode == airportCode);
+                listingsQuery = listingsQuery.Where(p => p.Airport!.IataCode == airportCode);
             }
         }
 
