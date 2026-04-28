@@ -10,6 +10,7 @@ namespace Spring2026_Final_SkyPark.Models
         public int id { get; set; }
         public int UserId { get; set; }
         public int ListingId { get; set; }
+        public ParkingListing? Listing { get; set; } = null!;
 
         [Required]
         [Display(Name = "Start Date")]
@@ -28,6 +29,7 @@ namespace Spring2026_Final_SkyPark.Models
         public bool Status { get; set; }
 
         [Required]
+        [Display(Name = "Vehicle Information")]
         public string VehicleInfo { get; set; } = "";
 
         
