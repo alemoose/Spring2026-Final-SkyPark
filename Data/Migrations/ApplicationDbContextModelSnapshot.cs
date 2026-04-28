@@ -339,6 +339,7 @@ namespace Spring2026_Final_SkyPark.Data.Migrations
 
                     b.Property<string>("UserId")
                         .IsRequired()
+                        .HasMaxLength(450)
                         .HasColumnType("nvarchar(450)");
 
                     b.Property<string>("VehicleInfo")
