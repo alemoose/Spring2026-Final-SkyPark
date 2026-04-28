@@ -1,0 +1,33 @@
+<h2>Reports</h2>
+
+<canvas id="revenueChart"></canvas>
+<canvas id="topListingsChart"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    const revenueData = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Item1));
+    const listingsData = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Item2));
+
+    new Chart(document.getElementById('revenueChart'), {
+        type: 'bar',
+        data: {
+            labels: revenueData.map(x => x.Airport),
+            datasets: [{
+                label: 'Revenue',
+                data: revenueData.map(x => x.Revenue)
+            }]
+        }
+    });
+
+    new Chart(document.getElementById('topListingsChart'), {
+        type: 'bar',
+        data: {
+            labels: listingsData.map(x => "Listing " + x.ListingId),
+            datasets: [{
+                label: 'Bookings',
+                data: listingsData.map(x => x.Count)
+            }]
+        }
+    });
+</script>

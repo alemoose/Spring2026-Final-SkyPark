@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Spring2026_Final_SkyPark.Data;
+using Spring2026_Final_SkyPark.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -20,6 +21,45 @@ var app = builder.Build();
 using (var scope = app.Services.CreateScope())
 {
     await Spring2026_Final_SkyPark.Data.DbInitializer.SeedRolesAndAdminAsync(scope.ServiceProvider);
+    
+    var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+
+    db.Database.Migrate();
+    
+    if (!db.Reservations.Any())
+    {
+        db.Reservations.AddRange(
+            new Reservation
+            {
+                UserId = 1,
+                ListingId = 1,
+                StartDate = DateTime.Now.AddDays(-5),
+                EndDate = DateTime.Now.AddDays(-3),
+                TotalPrice = 60,
+                Status = true
+            },
+            new Reservation
+            {
+                UserId = 1,
+                ListingId = 2,
+                StartDate = DateTime.Now.AddDays(-2),
+                EndDate = DateTime.Now.AddDays(-1),
+                TotalPrice = 40,
+                Status = true
+            },
+            new Reservation
+            {
+                UserId = 1,
+                ListingId = 3,
+                StartDate = DateTime.Now,
+                EndDate = DateTime.Now.AddDays(2),
+                TotalPrice = 75,
+                Status = true
+            }
+        );
+
+        db.SaveChanges();
+    }
 }
 
 // Configure the HTTP request pipeline.

@@ -7,6 +7,14 @@
     <h1 class="mb-1">Browse Airport Parking</h1>
     <p class="text-muted mb-4">Find and compare parking options near your departure airport.</p>
 
+    <input id="airportInput" class="form-control" placeholder="Search airport (e.g. BHM)" />
+    <ul id="airportResults" class="list-group mt-2"></ul>
+    
+    <form asp-controller="Ai" asp-action="Search" method="post" class="mb-3">
+        <input name="query" class="form-control" placeholder="Ask AI (e.g. covered parking near BHM under $15)" />
+        <button class="btn btn-dark mt-2">Search with AI</button>
+    </form>
+    
     <form method="get" asp-action="Browse" class="card shadow-sm mb-4">
         <div class="card-body">
             <div class="row g-3 align-items-end">
@@ -65,6 +73,8 @@
     <p class="text-muted mb-3">
         @Model.Results.Count listing@(Model.Results.Count == 1 ? "" : "s") found
     </p>
+    
+    <div id="map" style="height: 400px; width: 100%;"></div>
 
     @if (Model.Results.Count == 0)
     {
@@ -111,3 +121,63 @@
         </div>
     }
 </div>
+
+<script src="https://maps.googleapis.com/maps/api/js?key=@ViewBag.GoogleMapsKey"></script>
+
+<script>
+    function initMap() {
+        const center = { lat: 33.56, lng: -86.81 }; // BHM
+
+        const map = new google.maps.Map(document.getElementById("map"), {
+            zoom: 10,
+            center: center
+        });
+
+        @foreach (var item in Model.Results)
+        {
+            <text>
+            new google.maps.Marker({
+                position: { lat: @item.Latitude, lng: @item.Longitude },
+                map: map
+            });
+            </text>
+        }
+    }
+
+    window.onload = initMap;
+</script>
+
+<script>
+
+    const input = document.getElementById("airportInput");
+    const resultsList = document.getElementById("airportResults");
+
+    input.addEventListener("input", async function () {
+        const query = input.value;
+
+        if (query.length < 2) {
+            resultsList.innerHTML = "";
+            return;
+        }
+
+        const response = await fetch(`/Ai/SearchAirport?query=${query}`)
+        const data = await response.json();
+
+        resultsList.innerHTML = "";
+
+        data.data.slice(0, 5).forEach(airport => {
+            const li = document.createElement("li");
+            li.className = "list-group-item";
+            li.textContent = `${airport.airport_name} (${airport.iata_code}) - ${airport.city}`;
+
+            li.onclick = () => {
+                input.value = airport.iata_code;
+                resultsList.innerHTML = "";
+                
+                window.location.href = `/ParkingListings/Browse?searchTerm=${airport.iata_code}`;
+            };
+
+            resultsList.appendChild(li);
+        });
+    });
+</script>

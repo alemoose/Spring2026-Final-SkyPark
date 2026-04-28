@@ -346,6 +346,8 @@ namespace Spring2026_Final_SkyPark.Data.Migrations
 
                     b.HasKey("id");
 
+                    b.HasIndex("ListingId");
+
                     b.ToTable("Reservations");
                 });
 
@@ -409,6 +411,17 @@ namespace Spring2026_Final_SkyPark.Data.Migrations
                         .IsRequired();
 
                     b.Navigation("Airport");
+                });
+
+            modelBuilder.Entity("Spring2026_Final_SkyPark.Models.Reservation", b =>
+                {
+                    b.HasOne("Spring2026_Final_SkyPark.Models.ParkingListing", "Listing")
+                        .WithMany()
+                        .HasForeignKey("ListingId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Listing");
                 });
 
             modelBuilder.Entity("Spring2026_Final_SkyPark.Models.Airport", b =>

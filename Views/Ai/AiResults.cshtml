@@ -1,0 +1,12 @@
+@model List<ParkingListing>
+
+<h2>AI Results</h2>
+
+@foreach (var item in Model)
+{
+    <div class="card mb-2 p-3">
+        <h5>@item.Title</h5>
+        <p>$@item.PricePerDay per day</p>
+        <p>@item.Airport.Name</p>
+    </div>
+}

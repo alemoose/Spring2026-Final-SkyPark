@@ -8,10 +8,13 @@ namespace Spring2026_Final_SkyPark.Controllers
     public class ParkingListingsController : Controller
     {
         private readonly ApplicationDbContext _db;
+        
+        private readonly IConfiguration _config;
 
-        public ParkingListingsController(ApplicationDbContext db)
+        public ParkingListingsController(ApplicationDbContext db, IConfiguration config)
         {
             _db = db;
+            _config = config;
         }
 
         // Anyone (including anonymous) can browse
@@ -50,6 +53,8 @@ namespace Spring2026_Final_SkyPark.Controllers
                 IsCovered = isCovered,
                 SearchTerm = searchTerm
             };
+            
+            ViewBag.GoogleMapsKey = _config["ApiKeys:GoogleMaps"];
 
             return View(vm);
         }
