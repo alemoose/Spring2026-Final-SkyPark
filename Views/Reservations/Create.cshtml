@@ -1,7 +1,7 @@
 @model Spring2026_Final_SkyPark.Models.Reservation
 @{
     ViewData["Title"] = "Book Parking";
-    var listing = ViewBag.Listing as Spring2026_Final_SkyPark.Models.ParkingListing;
+    var listing = (Spring2026_Final_SkyPark.Models.ParkingListing)ViewBag.Listing;
 }
 
 <div class="container py-4" style="max-width:760px">

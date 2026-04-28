@@ -10,7 +10,6 @@ namespace Spring2026_Final_SkyPark.Data.Migrations
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
-            // UserId was int — Identity requires string
             migrationBuilder.DropColumn(name: "UserId", table: "Reservations");
             migrationBuilder.AddColumn<string>(
                 name: "UserId",
@@ -19,26 +18,19 @@ namespace Spring2026_Final_SkyPark.Data.Migrations
                 nullable: false,
                 defaultValue: "");
 
-            // TotalPrice was float — use decimal for money
             migrationBuilder.AlterColumn<decimal>(
                 name: "TotalPrice",
                 table: "Reservations",
                 type: "decimal(8,2)",
-                nullable: false,
-                oldClrType: typeof(double),
-                oldColumnType: "float");
+                nullable: false);
 
-            // VehicleInfo — add max length
             migrationBuilder.AlterColumn<string>(
                 name: "VehicleInfo",
                 table: "Reservations",
                 type: "nvarchar(500)",
                 maxLength: 500,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldColumnType: "nvarchar(max)");
+                nullable: false);
 
-            // Add FK from ListingId to ParkingListings
             migrationBuilder.CreateIndex(
                 name: "IX_Reservations_ListingId",
                 table: "Reservations",
@@ -71,18 +63,13 @@ namespace Spring2026_Final_SkyPark.Data.Migrations
                 name: "TotalPrice",
                 table: "Reservations",
                 type: "float",
-                nullable: false,
-                oldClrType: typeof(decimal),
-                oldColumnType: "decimal(8,2)");
+                nullable: false);
 
             migrationBuilder.AlterColumn<string>(
                 name: "VehicleInfo",
                 table: "Reservations",
                 type: "nvarchar(max)",
-                nullable: false,
-                oldClrType: typeof(string),
-                oldColumnType: "nvarchar(500)",
-                oldMaxLength: 500);
+                nullable: false);
         }
     }
 }
