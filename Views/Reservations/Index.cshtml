@@ -1,0 +1,50 @@
+﻿@model Spring2026_Final_SkyPark.Models.ReservationViewModel
+@{
+    ViewData["Title"] = "My Reservations";
+}
+<!-- list quick view of all user's reservations here; other pages can view details, modify, or cancel-->
+
+<div class="container py-4">
+    <h1 class="mb-1">My Reservations</h1>
+    <p class="text-muted mb-4">View and manage all reservations.</p>
+
+    @if (Model.ListingId.HasValue || Model.TotalPrice.HasValue ||
+              !string.IsNullOrWhiteSpace(Model.SearchTerm))
+    {
+        <div class="mb-3">
+            <a asp-action="Browse" class="btn btn-sm btn-outline-secondary">Clear filters</a>
+        </div>
+    }
+
+    <p class="text-muted mb-3">
+        @Model.Results.Count listing@(Model.Results.Count == 1 ? "" : "s") found
+    </p>
+
+    @if (Model.Results.Count == 0)
+    {
+        <div class="alert alert-info">You have no current reservation.</div>
+    }
+    else
+    {
+        <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
+            @foreach (var listing in Model.Results)
+            {
+                <div class="col">
+                    <div class="card h-100 shadow-sm border-0">
+                        <div class="card-body d-flex flex-column">
+                            <ul class="list-unstyled small mb-3">
+                                <!-- <li><i class="bi bi-geo-alt"></i> [at]isting.Listing.Title</li> add title of listing-->
+                                <li><i class="bi bi-car-front"></i> Vehicle: @listing.VehicleInfo</li>
+                                <li><i class="bi bi-calendar-check"></i> Booking from @listing.StartDate.ToString("MMM d, yyyy") to @listing.EndDate.ToString("MMM d, yyyy")</li>
+                            </ul>
+                            <div class="d-flex justify-content-between align-items-center mt-auto">
+                                <span class="fs-5 fw-bold text-primary">Total: $@listing.TotalPrice.ToString("0.00") <span class="text-muted fs-6 fw-normal"></span></span>
+                                <a asp-action="Details" asp-route-id="@listing.id" class="btn btn-outline-primary btn-sm">View Details</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
